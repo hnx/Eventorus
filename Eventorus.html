@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eventorus</title>
+<meta name="claude:search" content="Modern formal home page for Eventorus in a midnight navy theme with a slowly drifting cyan and violet aurora and frosted glass windows. Has a navigation bar with a red jittering LIVE! button, an animated letter-by-letter title, an empty Announcements tab, Eventorus Originals and Collabs tabs, an About page, and footer tables of social accounts and contacts. Resembles a sleek event or esports organisation site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#050816;--ink:#eaf0ff;--mute:#8b97bd;--cy:#22d3ee;--vi:#8b5cf6;--glass:rgba(255,255,255,.055);--gl:rgba(255,255,255,.13);
+--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+background:radial-gradient(40% 35% at 20% 18%,rgba(34,211,238,.28),transparent 70%),radial-gradient(40% 40% at 82% 28%,rgba(139,92,246,.32),transparent 70%),radial-gradient(45% 40% at 50% 88%,rgba(37,99,235,.24),transparent 70%);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,3%,0) scale(1.12)}}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header{text-align:center;padding:52px 0 30px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,10vw,4rem);letter-spacing:.2em;text-transform:uppercase;margin:0 0 0 .2em;line-height:1.1}
+h1 a{display:inline-block;position:relative;padding-bottom:18px;color:inherit;text-decoration:none}
+h1 .l{display:inline-block;opacity:0;transform:translateY(16px);filter:blur(10px);color:hsl(calc(185 + var(--i)*13) 95% 78%);
+animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards,wave 7s ease-in-out infinite;animation-delay:calc(.2s + var(--i)*.09s),calc(3s + var(--i)*.14s)}
+h1 a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--cy),var(--vi),transparent);box-shadow:0 0 16px rgba(139,92,246,.7);transform:scaleX(0);animation:draw 1.2s cubic-bezier(.2,.7,.2,1) 1.2s forwards}
+@keyframes rise{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes wave{0%,22%,100%{text-shadow:0 0 14px rgba(34,211,238,.25)}10%{text-shadow:0 0 26px rgba(139,92,246,.95),0 0 4px #fff}}
+@keyframes draw{to{transform:scaleX(1)}}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:var(--glass);border:1px solid var(--gl);border-radius:14px;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav a{flex:1 1 33.33%;text-align:center;padding:15px 6px;color:var(--ink);text-decoration:none;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;transition:background .25s,color .25s}
+nav a:hover,nav a:focus-visible{background:linear-gradient(90deg,var(--cy),var(--vi));color:#050816;outline:none}
+@media(min-width:700px){nav a{flex:1 1 auto}}
+nav a.live{color:#ff3b4a;font-weight:600;text-shadow:0 0 12px rgba(255,59,74,.7)}
+nav a.live:hover,nav a.live:focus-visible{background:#ff3b4a;color:#fff;text-shadow:none}
+.jit{display:inline-block;animation:jit .9s steps(1,end) infinite}
+@keyframes jit{0%{transform:translate(0,0)}6%{transform:translate(-2px,1px) skewX(-8deg);opacity:.85}12%{transform:translate(2px,-1px) skewX(6deg);opacity:1}18%{transform:translate(-1px,-2px)}24%{transform:translate(1px,2px) skewX(-4deg)}30%{transform:translate(0,0)}46%{transform:translate(2px,0) skewX(8deg);opacity:.8}52%{transform:translate(-2px,1px);opacity:1}58%{transform:translate(1px,-1px) skewX(-6deg)}64%{transform:translate(0,0)}80%{transform:translate(-1px,2px)}86%{transform:translate(2px,-2px) skewX(5deg);opacity:.85}92%{transform:translate(-2px,0);opacity:1}100%{transform:translate(0,0)}}
+section{padding:42px 0 4px}
+h2{font-family:var(--serif);font-weight:600;font-size:1.8rem;letter-spacing:.04em;margin:0 0 18px}
+h2::after{content:"";display:block;width:44px;height:2px;margin-top:6px;border-radius:2px;background:linear-gradient(90deg,var(--cy),var(--vi))}
+.tabs{display:flex;border-bottom:1px solid var(--gl)}
+.tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 16px;font:inherit;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);cursor:pointer;transition:color .2s,border-color .2s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--cy);box-shadow:0 8px 16px -10px var(--cy)}
+.tab:focus-visible{outline:1px solid var(--cy);outline-offset:-4px}
+.win{background:var(--glass);border:1px solid var(--gl);border-radius:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px -18px rgba(0,0,0,.8)}
+.tabs+.win,.tabs+.swipe{margin-top:16px}
+.empty{text-align:center;padding:56px 20px;color:var(--mute);font-family:var(--serif);font-size:1.3rem}
+.swipe{display:flex;overflow:hidden;touch-action:pan-y;scroll-snap-type:x mandatory;background:var(--glass);border:1px solid var(--gl);border-radius:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.panel{flex:0 0 100%;scroll-snap-align:start;padding:44px 28px;text-align:center;min-height:180px}
+.panel h3{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:0 0 8px;color:#fff}
+.panel p{margin:0 auto;max-width:440px;color:var(--mute)}
+.lead{margin:0 0 12px;max-width:640px}
+.owner{margin:18px 0 26px;color:var(--mute);font-size:.9rem}
+.owner a{color:var(--cy);text-decoration:underline;text-underline-offset:3px}
+.panel.tp{text-align:left;min-height:0;padding:20px 22px 8px}
+.red{color:#ff5a64;font-weight:500}
+.def{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
+.def:hover{color:var(--cy)}
+footer{margin-top:60px;background:linear-gradient(#03050f,#02030a);border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,var(--cy),var(--vi),transparent) 1;padding:46px 0 32px}
+.tbl{overflow-x:auto;margin-top:22px;padding:20px 22px 8px}
+.tbl+.tbl{margin-top:24px}
+table{width:100%;border-collapse:collapse}
+caption{caption-side:top;font-family:var(--serif);font-weight:600;font-size:1.3rem;padding:0 0 12px;text-align:left;color:#fff}
+th{font-weight:500;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);text-align:left;padding:10px 4px;border-top:1px solid var(--cy);border-bottom:1px solid var(--gl)}
+td{padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.92rem}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{text-align:right}
+td a{color:#7ee7f8;text-decoration:underline;text-underline-offset:3px}
+td a:hover{color:#c4b5fd}
+.copy{text-align:center;color:var(--mute);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;margin:40px 0 0;padding-top:22px;border-top:1px solid var(--gl)}
+.back{display:inline-block;margin:22px 0 0;padding:10px 18px;border:1px solid var(--gl);background:var(--glass);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;transition:background .25s,color .25s}
+.back:hover,.back:focus-visible{background:linear-gradient(90deg,var(--cy),var(--vi));color:#050816;outline:none}
+.blank{min-height:30vh}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(3,5,15,.85);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.ov.open{display:flex}
+.modal{position:relative;background:#0c1230;color:var(--ink);border:1px solid var(--gl);border-radius:16px;box-shadow:0 0 60px -10px rgba(139,92,246,.6);max-width:420px;width:100%;padding:34px 28px 28px}
+.modal h3{font-family:var(--serif);font-weight:600;font-size:1.6rem;margin:0 0 6px}
+.modal p{margin:0 0 4px;color:var(--mute)}
+.modal .val{color:#fff;font-weight:500}
+.x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer;border-radius:10px}
+.x:hover,.x:focus-visible{background:rgba(255,255,255,.12);outline:none}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}h1 .l{animation:none;opacity:1;transform:none;filter:none}h1 a::after{animation:none;transform:none}.jit{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1><a href="#home" aria-label="Eventorus"><span aria-hidden="true"><span class="l" style="--i:0">E</span><span class="l" style="--i:1">v</span><span class="l" style="--i:2">e</span><span class="l" style="--i:3">n</span><span class="l" style="--i:4">t</span><span class="l" style="--i:5">o</span><span class="l" style="--i:6">r</span><span class="l" style="--i:7">u</span><span class="l" style="--i:8">s</span></span></a></h1></header>
+
+<nav aria-label="Primary">
+<a href="#about">About</a><a href="#updates">Updates</a><a href="#consumables">Consumables</a><a href="#live" class="live"><span class="jit">LIVE!</span></a><a href="#account">Account</a><a href="#privacy">Privacy &amp; Policy</a>
+</nav>
+<a class="back" id="back" href="#home" hidden>&larr; Go back</a>
+
+<div id="view-updates" hidden><section class="blank"><h2>Updates</h2></section></div>
+<div id="view-consumables" hidden><section class="blank"><h2>Consumables</h2></section></div>
+<div id="view-live" hidden><section class="blank"><h2>LIVE!</h2></section></div>
+<div id="view-account" hidden><section class="blank"><h2>Account</h2></section></div>
+<div id="view-privacy" hidden><section class="blank"><h2>Privacy &amp; Policy</h2></section></div>
+<div id="view-about" hidden>
+<section id="about">
+<h2>About</h2>
+<p class="lead">Eventorus is a private organisation focused on developing, owning and hosting diverse forms of events, both independently and through collaborations.</p>
+<p class="lead">Our activities span multiple domains, including sports, academics, esports, creative competitions and beyond.</p>
+<p class="owner">Wholly owned by <a href="https://hnx.github.io/Boolnis">Boolnis</a></p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-i="0"><span class="def" data-def="1">Active</span> Core Members</button>
+<button class="tab" role="tab" aria-selected="false" data-i="1">Inactive Core Members</button>
+</div>
+<div class="swipe" id="swipe2">
+<div class="panel tp">
+<table>
+<caption><span class="def" data-def="1">Active</span> Core Members and their Roles</caption>
+<thead><tr><th>Member</th><th>Role</th></tr></thead>
+<tbody><tr><td><a href="https://hnx.github.io/ZuskyTo">ZuskyTo</a></td><td class="red">Main Administrator</td></tr></tbody>
+</table>
+</div>
+<div class="panel tp">
+<table>
+<caption>Inactive Core Members &amp; their Roles</caption>
+<thead><tr><th>Member</th><th>Role</th></tr></thead>
+<tbody><tr><td></td><td>Main Administrator</td></tr></tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+<div id="view-home">
+<section id="announcements">
+<h2>Announcements</h2>
+<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">Announcements</button></div>
+<div class="win empty">No announcements now.</div>
+</section>
+
+<section id="originals">
+<h2>Eventorus Originals</h2>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-i="0">Eventorus Originals</button>
+<button class="tab" role="tab" aria-selected="false" data-i="1">Eventorus Collabs</button>
+</div>
+<div class="swipe" id="swipe">
+<div class="panel"><h3>Eventorus Originals</h3><p>Original productions from Eventorus will be presented here.</p></div>
+<div class="panel"><h3>Eventorus Collabs</h3><p>Collaborations with our partners will be presented here.</p></div>
+</div>
+</section>
+</div>
+</div>
+
+<footer>
+<div class="wrap">
+<h2>Connect With Eventorus</h2>
+<div class="tbl win">
+<table>
+<caption>Digital Identifiers</caption>
+<thead><tr><th>Platform</th><th>Account</th></tr></thead>
+<tbody>
+<tr><td>X.com</td><td><a href="https://x.com/Eventorus">x.com/Eventorus</a></td></tr>
+<tr><td>youtube.com</td><td><a href="https://youtube.com/@Eventorus">youtube.com/@Eventorus</a></td></tr>
+<tr><td>Instagram.com</td><td><a href="https://instagram.com/Eventorus">instagram.com/Eventorus</a></td></tr>
+<tr><td>Twitch.tv</td><td><a href="https://twitch.tv/Eventorus">twitch.tv/@Eventorus</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="tbl win">
+<table>
+<caption>Contact Eventorus</caption>
+<thead><tr><th>Purpose</th><th>ID</th></tr></thead>
+<tbody>
+<tr><td>General Inquiries</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p class="copy">© 2026–2027 Eventorus. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+(function(){
+var s=document.getElementById('swipe'),t=document.querySelectorAll('#originals .tab');
+function set(i){t.forEach(function(b,j){b.setAttribute('aria-selected',j===i)})}
+t.forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;s.scrollTo({left:i*s.clientWidth,behavior:'smooth'});set(i)})});
+s.addEventListener('scroll',function(){set(Math.round(s.scrollLeft/s.clientWidth))});
+})();
+</script>
+<script>
+(function(){
+var s=document.getElementById('swipe2'),t=document.querySelectorAll('#about .tab');
+function set(i){t.forEach(function(b,j){b.setAttribute('aria-selected',j===i)})}
+t.forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;s.scrollTo({left:i*s.clientWidth,behavior:'smooth'});set(i)})});
+s.addEventListener('scroll',function(){set(Math.round(s.scrollLeft/s.clientWidth))});
+})();
+</script>
+<div class="ov" id="ov"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+<button class="x" id="x" aria-label="Close">&times;</button>
+<h3 id="mt">Active</h3>
+<p>Active, in the sense of:</p>
+<p class="val">Gregorian Calendar: 2026 A.D. – Ongoing so far</p>
+</div></div>
+<script>
+(function(){
+var o=document.getElementById('ov'),x=document.getElementById('x');
+document.querySelectorAll('.def').forEach(function(e){e.addEventListener('click',function(){o.classList.add('open');x.focus()})});
+x.addEventListener('click',function(){o.classList.remove('open')});
+})();
+</script>
+<script>
+(function(){
+var names=['about','updates','consumables','live','account','privacy'],back=document.getElementById('back');
+function route(){var n=location.hash.slice(1);if(names.indexOf(n)<0)n='home';
+document.querySelectorAll('[id^="view-"]').forEach(function(e){e.hidden=e.id!=='view-'+n});
+back.hidden=n==='home';window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
